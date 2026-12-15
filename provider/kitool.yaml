@@ -1,0 +1,52 @@
+provider: kitool
+label:
+  en_US: Kitool AI
+  zh_Hans: Kitool AI
+description:
+  en_US: Use a Kitool chat model or alias. Aggregate keys follow the routing order you set in Kitool.
+  zh_Hans: 使用 Kitool 对话模型或别名。聚合密钥按你在 Kitool 设置的分组顺序路由。
+icon_small:
+  en_US: kitool.png
+icon_large:
+  en_US: kitool.png
+help:
+  title:
+    en_US: Manage Kitool API keys
+    zh_Hans: 管理 Kitool API 密钥
+  url:
+    en_US: https://kitool.ai/keys
+    zh_Hans: https://kitool.ai/keys
+supported_model_types: [llm]
+configurate_methods: [customizable-model]
+model_credential_schema:
+  model:
+    label:
+      en_US: Kitool model ID
+      zh_Hans: Kitool 模型 ID
+    placeholder:
+      en_US: Enter an authorized chat model ID or alias
+      zh_Hans: 填写此密钥可用的对话模型 ID 或别名
+  credential_form_schemas:
+    - variable: api_key
+      type: secret-input
+      required: true
+      label:
+        en_US: Kitool API key
+        zh_Hans: Kitool API 密钥
+      placeholder:
+        en_US: Use a standard or aggregate Kitool key
+        zh_Hans: 输入 Kitool 普通密钥或聚合密钥
+    - variable: daily_budget_usd
+      type: text-input
+      required: false
+      label:
+        en_US: Pause at daily spend per key (USD)
+        zh_Hans: 当日密钥消费达到此金额时暂停（美元）
+      placeholder:
+        en_US: Optional, e.g. 5. Checks spend before each request, not a hard cap.
+        zh_Hans: 可选，如 5。请求前检查当日已入账消费，非硬性限额。
+extra:
+  python:
+    provider_source: provider/kitool.py
+    model_sources:
+      - models/llm/llm.py
