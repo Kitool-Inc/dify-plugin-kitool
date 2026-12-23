@@ -1,14 +1,20 @@
-version: 0.0.1
+version: 0.0.2
 type: plugin
 author: kitool-inc
 name: kitool
 repo: https://github.com/Kitool-Inc/dify-plugin-kitool
+contact: support@kitool.ai
+privacy: PRIVACY.md
+network:
+  domains:
+    - kitool.ai
+    - openaipublic.blob.core.windows.net
 label:
   en_US: Kitool AI
   zh_Hans: Kitool AI
 description:
-  en_US: Chat through the Kitool gateway with per-key model capabilities, reasoning controls and an optional daily spend check.
-  zh_Hans: 通过 Kitool 中转调用对话模型，按密钥识别模型能力与推理档位，可设置每日消费检查。
+  en_US: Use Kitool chat models and aliases in Dify. Match controls to each model and check daily spend per key before generation.
+  zh_Hans: 在 Dify 中使用 Kitool 对话模型和别名，按密钥识别模型能力与推理档位，可在生成前检查当日消费。
 icon: kitool.png
 tags:
   - utilities
